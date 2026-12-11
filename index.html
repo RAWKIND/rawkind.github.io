@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAWKIND – Kindness, in its purest form.</title>
+  <meta name="description" content="RAWKIND is a community-led initiative supporting individuals, families, children and animals in need through collective kindness.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RAWKIND">
+  <meta property="og:title" content="RAWKIND – Kindness, in its purest form.">
+  <meta property="og:description" content="A community built on real kindness. Apply to join.">
+  <meta property="og:image" content="https://YOUR-DOMAIN-HERE/images/og.jpg">
+  <meta property="og:url" content="https://YOUR-DOMAIN-HERE/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f5f0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --ink: #1a1f1c;
+      --muted: #5e6660;
+      --line: #e6e2d9;
+      --forest: #1f3a2e;
+      --forest-soft: #2a4a3b;
+      --mint: #7d9e8a;
+      --sage: #eef2eb;
+      --error: #b33a3a;
+      --error-bg: #fdf0ef;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 4px 24px rgba(26, 31, 28, 0.04);
+      --shadow-md: 0 12px 40px rgba(26, 31, 28, 0.07);
+      --shadow-lg: 0 22px 54px rgba(31, 58, 46, 0.11);
+    }
+
+    /* Fixed universal selector typo (* instead of -) for clean box-sizing and spacing */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 1.0625rem/1.65 Inter, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    h1 { font-size: clamp(2.8rem, 7vw, 4.8rem); }
+    h2 { font-size: clamp(2rem, 4.5vw, 3rem); }
+    h3 { font-size: 1.35rem; }
+
+    .wrap {
+      width: min(1080px, 100% - 2.4rem);
+      margin-inline: auto;
+    }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+    }
+    .skip:focus {
+      left: 1rem;
+      top: 1rem;
+      background: #fff;
+      padding: 0.5rem 1rem;
+      z-index: 100;
+      border-radius: 8px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--forest);
+      outline-offset: 3px;
+    }
+
+    /* Scroll reading progress bar at very top */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--mint), var(--forest));
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* HEADER – pill nav */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 245, 240, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .top.scrolled {
+      border-color: var(--line);
+      background: rgba(247, 245, 240, 0.92);
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+    }
+
+    .logo {
+      font-family: Inter, system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--forest);
+      transition: letter-spacing 0.25s ease, color 0.25s ease;
+    }
+    .logo:hover {
+      letter-spacing: 0.1em;
+    }
+
+    nav {
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 0.35rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+    }
+    nav ul {
+      display: flex;
+      gap: 0.15rem;
+      list-style: none;
+    }
+    nav a {
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      color: var(--muted);
+      transition: background 0.25s, color 0.25s, transform 0.2s;
+    }
+    nav a:hover {
+      color: var(--ink);
+      background: rgba(238, 242, 235, 0.65);
+    }
+    nav a.active {
+      background: var(--forest);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(31, 58, 46, 0.2);
+    }
+
+    .burger {
+      display: none;
+      background: none;
+      border: 0;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+    }
+    .burger span {
+      display: block;
+      height: 2px;
+      background: var(--forest);
+      margin: 6px 10px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+    .burger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* BUTTONS */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
+      font: 600 0.95rem Inter, sans-serif;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s, background 0.25s;
+      border: none;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.18) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.55s ease;
+    }
+    .btn:hover::before {
+      transform: translateX(120%);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0) scale(0.99); }
+    .btn-solid {
+      background: var(--forest);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(31, 58, 46, 0.25);
+    }
+    .btn-solid:hover {
+      background: var(--forest-soft);
+      box-shadow: 0 8px 24px rgba(31, 58, 46, 0.32);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+      transform: none;
+    }
+    .btn-arrow::after {
+      content: "→";
+      transition: transform 0.22s ease;
+    }
+    .btn:hover.btn-arrow::after {
+      transform: translateX(4px);
+    }
+
+    /* HERO – interactive canvas + soft gradient wash */
+    .hero {
+      position: relative;
+      padding: clamp(5rem, 12vw, 8rem) 0 clamp(4rem, 9vw, 6rem);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -20% -10% auto -10%;
+      height: 85%;
+      background:
+        radial-gradient(60% 80% at 15% 20%, rgba(125, 158, 138, 0.14), transparent 70%),
+        radial-gradient(50% 70% at 90% 10%, rgba(31, 58, 46, 0.07), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.85;
+    }
+
+    .hero .wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+
+    .hero h1 {
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--forest);
+      position: relative;
+      display: inline-block;
+    }
+
+    .lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 28em;
+      margin-bottom: 2rem;
+      line-height: 1.65;
+    }
+
+    /* Interactive 3D tilt + spotlight card surface */
+    .tilt-surface {
+      --mx: 50%;
+      --my: 50%;
+      --rx: 0deg;
+      --ry: 0deg;
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      will-change: transform;
+    }
+    .tilt-surface::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(125, 158, 138, 0.14), transparent 70%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .tilt-surface:hover::after {
+      opacity: 1;
+    }
+
+    .cta-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      padding: 2rem 1.8rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--line);
+    }
+    .cta-card:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(125, 158, 138, 0.45);
+    }
+    .cta-card h3 {
+      font-family: Inter, system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+    }
+    .cta-card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.55;
+    }
+
+    /* thin animated rule under the CTA */
+    .cta-rule {
+      height: 1px;
+      background: var(--line);
+      margin: 1.4rem 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-rule::after {
+      content: "";
+      position: absolute;
+      left: -40%;
+      top: 0;
+      height: 100%;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, var(--mint), transparent);
+      animation: slide 4.5s ease-in-out infinite;
+    }
+    @keyframes slide {
+      0% { left: -40%; }
+      60%, 100% { left: 100%; }
+    }
+
+    /* SECTIONS */
+    .sec {
+      padding: clamp(4rem, 9vw, 6.5rem) 0;
+      scroll-margin-top: 90px;
+    }
+
+    .sec-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-bottom: 0.9rem;
+    }
+    .sec-label::after {
+      content: "";
+      width: 2.4rem;
+      height: 1px;
+      background: var(--line);
+      transition: width 0.35s ease, background 0.35s ease;
+    }
+    .sec:hover .sec-label::after {
+      width: 3.2rem;
+      background: var(--mint);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+
+    .prose p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 1.1em;
+      max-width: 36em;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+
+    /* CARDS */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-top: 2.2rem;
+    }
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.6rem 1.5rem;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s, border-color 0.25s;
+    }
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(125, 158, 138, 0.5);
+    }
+    .card .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--forest);
+      background: var(--sage);
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.85rem;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .card:hover .num {
+      background: var(--forest);
+      color: #ffffff;
+    }
+    .card h3 {
+      font-family: Inter, system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 0.45rem;
+      color: var(--ink);
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* MEMBERSHIP */
+    .membership-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: clamp(2rem, 5vw, 3.5rem);
+      align-items: start;
+    }
+
+    .membership-intro {
+      position: sticky;
+      top: 96px;
+    }
+    .membership-intro h2 {
+      margin-bottom: 0.75rem;
+    }
+    .membership-intro p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+      max-width: 34em;
+    }
+    .membership-place {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--forest);
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .membership-place::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--forest);
+      box-shadow: 0 0 0 0 rgba(125, 158, 138, 0.65);
+      animation: pulse-dot 2.4s infinite;
+    }
+    @keyframes pulse-dot {
+      0% { box-shadow: 0 0 0 0 rgba(125, 158, 138, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(125, 158, 138, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(125, 158, 138, 0); }
+    }
+
+    /* FORM */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(1.5rem, 3.5vw, 2.2rem);
+      box-shadow: var(--shadow-md);
+    }
+    .form-header-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .form-card h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+      margin-bottom: 0.3rem;
+    }
+    .form-meter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .form-meter-track {
+      width: 76px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--sage);
+      overflow: hidden;
+    }
+    .form-meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--mint), var(--forest));
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .form-card .intro {
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+    .form-loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-bottom: 1.6rem;
+    }
+    .form-loc::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--mint);
+    }
+
+    .form { display: grid; gap: 1.1rem; }
+    label {
+      display: grid;
+      gap: 0.35rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--ink);
+      transition: color 0.2s ease;
+    }
+    label:focus-within {
+      color: var(--forest);
+    }
+    .opt {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    input, textarea {
+      font: 400 1rem Inter, sans-serif;
+      color: var(--ink);
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      width: 100%;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    textarea { resize: vertical; min-height: 100px; }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(125, 158, 138, 0.18);
+    }
+    input.filled, textarea.filled {
+      border-color: rgba(125, 158, 138, 0.65);
+      background: #fcfdfb;
+    }
+    input[aria-invalid="true"],
+    textarea[aria-invalid="true"] {
+      border-color: var(--error);
+      background: #fffafa;
+      box-shadow: 0 0 0 3px rgba(179, 58, 58, 0.12);
+    }
+
+    .hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+
+    .err {
+      background: var(--error-bg);
+      color: var(--error);
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+      border-left: 3px solid var(--error);
+    }
+    .err.show {
+      display: block;
+      animation: shake 0.32s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .success {
+      background: var(--sage);
+      border-radius: var(--radius-sm);
+      padding: 1.8rem 1.5rem;
+      display: none;
+      border: 1px solid rgba(125, 158, 138, 0.45);
+    }
+    .success.show {
+      display: block;
+      animation: fadeUp 0.4s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .success p { margin-bottom: 0.6rem; color: var(--ink); }
+    .success .big {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--forest);
+      margin-top: 0.8rem;
+      margin-bottom: 0;
+    }
+
+    /* CONDITIONS – below the form */
+    .conditions-block {
+      margin-top: 2.8rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
+    }
+    .conditions-block h3 {
+      font-family: Inter, system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+    .conds {
+      list-style: none;
+      counter-reset: c;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem 1.8rem;
+    }
+    .conds li {
+      counter-increment: c;
+      display: grid;
+      grid-template-columns: 1.8rem 1fr;
+      gap: 0.4rem;
+      padding: 0.45rem 0.25rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.5;
+      border-bottom: 1px solid var(--line);
+      border-radius: 6px;
+      transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+    .conds li:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.55);
+      transform: translateX(3px);
+    }
+    .conds li:before {
+      content: counter(c, decimal-leading-zero);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--mint);
+      padding-top: 0.15rem;
+    }
+    .trial-note {
+      margin-top: 1.2rem;
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1.15rem;
+      font-size: 0.9rem;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--forest);
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+      margin-top: 2rem;
+    }
+    .contact-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.3rem;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s, border-color 0.25s;
+    }
+    .contact-item:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(125, 158, 138, 0.5);
+    }
+    .contact-item span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-bottom: 0.4rem;
+    }
+    .contact-item p,
+    .contact-item a {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .contact-item a:hover {
+      color: var(--forest);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 0 2.5rem;
+      border-top: 1px solid var(--line);
+    }
+    .fbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .fbar .logo { color: var(--forest); }
+    .fbar ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.3rem;
+      list-style: none;
+    }
+    .fbar a:hover { color: var(--ink); }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 860px) {
+      .burger { display: block; }
+      nav {
+        position: absolute;
+        top: 72px;
+        left: 1.2rem;
+        right: 1.2rem;
+        border-radius: var(--radius);
+        padding: 0.6rem;
+        display: none;
+        box-shadow: var(--shadow-md);
+      }
+      nav.open { display: block; }
+      nav ul { flex-direction: column; gap: 0.15rem; }
+      nav a {
+        display: block;
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+      }
+      .membership-intro {
+        position: static;
+      }
+      .hero-inner,
+      .split,
+      .membership-layout,
+      .card-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .conds {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      #hero-canvas { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top" id="header">
+    <div class="wrap bar">
+      <a class="logo" href="#home">RAWKIND</a>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" aria-label="Main">
+        <ul>
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#membership" class="nav-link">Membership</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <div>
+          <h1>A little from us.<br><em>A lot for someone.</em></h1>
+          <p class="lead">A community-led initiative that turns small acts of kindness into real support for families, children and animals who need it.</p>
+        </div>
+        <div class="cta-card tilt-surface" id="hero-cta-card">
+          <h3>Want to be part of this?</h3>
+          <p>We review every application from people who share our values.</p>
+          <a class="btn btn-solid btn-arrow" href="#membership">Apply now</a>
+          <div class="cta-rule" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PURPOSE -->
+    <section class="sec" id="purpose">
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="sec-label">Purpose</p>
+          <h2>Small acts of kindness, shared.</h2>
+        </div>
+        <div class="prose reveal">
+          <p>Most people want to help but don’t know where to begin alone. RAWKIND exists so that willing hands and voluntary contributions can be organised into help that actually reaches people and animals in need.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="sec" id="about" style="background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="sec-label">About</p>
+          <h2>Who we are</h2>
+        </div>
+        <div class="card-grid">
+          <article class="card tilt-surface reveal">
+            <div class="num">01</div>
+            <h3>A community</h3>
+            <p>Built on collective kindness and voluntary contributions. Members are the heart of every effort.</p>
+          </article>
+          <article class="card tilt-surface reveal">
+            <div class="num">02</div>
+            <h3>What we do</h3>
+            <p>We organise support so it reaches families, children and animals who need it — simply and directly.</p>
+          </article>
+          <article class="card tilt-surface reveal">
+            <div class="num">03</div>
+            <h3>Our people</h3>
+            <p>People working together. Transparency, respect and shared purpose guide every decision.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBERSHIP -->
+    <section class="sec" id="membership" style="background: var(--sage);">
+      <div class="wrap membership-layout">
+        <div class="membership-intro reveal">
+          <p class="sec-label">Membership</p>
+          <h2>Join the community</h2>
+          <p>We review every application carefully.</p>
+        </div>
+
+        <div class="reveal" id="apply">
+          <div class="form-card">
+            <div class="form-header-row">
+              <h2>Application</h2>
+              <div class="form-meter-wrap" aria-label="Required fields completion">
+                <span id="form-meter-text">0 / 6</span>
+                <div class="form-meter-track" aria-hidden="true">
+                  <div class="form-meter-fill" id="form-meter-fill"></div>
+                </div>
+              </div>
+            </div>
+            <p class="intro" style="margin-bottom: 1.6rem;">We’ll get back to you within 7 days.</p>
+
+            <!--
+              FormSubmit integration:
+              - The form posts directly to https://formsubmit.co/ayeshaanjum821@gmail.com
+              - No access key needed.
+              - First submission triggers a confirmation email to that inbox;
+                click the activation link once, then all future submissions arrive there.
+              - _next  = where to redirect after submission (back to this page).
+              - _captcha = disable FormSubmit's own captcha (we use a honeypot).
+              - _subject = subject line of the email you receive.
+              - _template = "table" gives a clean formatted email.
+              - _honey = name of the honeypot field (spam protection).
+            -->
+            <form
+              id="member-form"
+              class="form"
+              action="https://formsubmit.co/ayeshaanjum821@gmail.com"
+              method="POST"
+              novalidate
+            >
+              <input type="hidden" name="_next" value="https://YOUR-DOMAIN-HERE/#membership">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_subject" value="RAWKIND Membership Application">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_honey" value="website">
+
+              <div class="hp" aria-hidden="true">
+                <label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label>
+              </div>
+
+              <label>
+                Full name
+                <input name="fullName" required autocomplete="name" maxlength="100" placeholder="Your full name">
+              </label>
+
+              <label>
+                Age (15–25)
+                <input name="age" type="number" inputmode="numeric" min="15" max="25" required placeholder="15 – 25">
+              </label>
+
+              <label>
+                Current occupation / school
+                <input name="occupation" required maxlength="150" placeholder="School, college, or work">
+              </label>
+
+              <label>
+                Contact (email or phone)
+                <input name="contact" required maxlength="120" autocomplete="email" placeholder="you@email.com or +880…">
+              </label>
+
+              <label>
+                Instagram
+                <input name="instagram" required maxlength="31" placeholder="@yourhandle">
+              </label>
+
+              <label>
+                Why would you like to join?
+                <textarea name="reason" rows="4" required maxlength="2000" placeholder="Share your motivation…"></textarea>
+              </label>
+
+              <label>
+                Anything else you’d like us to know? <span class="opt">(optional)</span>
+                <textarea name="extra" rows="3" maxlength="2000" placeholder="Skills, availability, ideas…"></textarea>
+              </label>
+
+              <p class="err" role="alert" id="form-error"></p>
+
+              <button class="btn btn-solid" type="submit" id="submit-btn" style="width:100%; border-radius: 12px; padding: 1rem;">
+                Submit Application
+              </button>
+            </form>
+
+            <div class="success" id="member-success" tabindex="-1">
+              <p>Thank you for your interest.</p>
+              <p>Your application has been submitted. We’ll review it and reply within 7 days.</p>
+              <p class="big">We’ll be in touch soon.</p>
+            </div>
+          </div>
+
+          <!-- CONDITIONS BELOW FORM -->
+          <div class="conditions-block">
+            <h3>Conditions</h3>
+            <ol class="conds">
+              <li>All information submitted must be accurate.</li>
+              <li>Submitting an application does not guarantee acceptance.</li>
+              <li>Members must respect confidentiality.</li>
+              <li>Harassment, discrimination and misconduct are prohibited.</li>
+              <li>Financial contributions are voluntary.</li>
+              <li>All donations must be accounted for.</li>
+              <li>Members cannot personally profit from collected funds.</li>
+              <li>Membership may be revoked for serious misconduct.</li>
+            </ol>
+            <p class="trial-note">New members begin with a 30-day trial period.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="sec" id="contact">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="sec-label">Contact</p>
+          <h2>Get in touch</h2>
+          <p style="margin-top: 0.6rem; color: var(--muted); max-width: 28em;">Based in Uttara, Dhaka. Reach out anytime — we read every message.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-item tilt-surface reveal">
+            <span>Location</span>
+            <p>Uttara, Dhaka, Bangladesh</p>
+          </div>
+          <div class="contact-item tilt-surface reveal">
+            <span>Instagram</span>
+            <p><a href="https://instagram.com/" target="_blank" rel="noopener">@rawkind</a></p>
+          </div>
+          <div class="contact-item tilt-surface reveal">
+            <span>Apply</span>
+            <p><a href="#membership">Membership form ↑</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fbar">
+        <a class="logo" href="#home">RAWKIND</a>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#membership">Membership</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <span>Uttara, Dhaka · <span id="clock">--:--:--</span> · © <span id="yr">2026</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Footer year & live Asia/Dhaka clock
+      document.getElementById("yr").textContent = new Date().getFullYear();
+      const clockEl = document.getElementById("clock");
+      const tick = () => {
+        clockEl.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Dhaka" });
+      };
+      tick();
+      setInterval(tick, 1000);
+
+      // Scroll progress indicator + sticky header shadow
+      const header = document.getElementById("header");
+      const progressBar = document.getElementById("scroll-progress");
+      const updateScroll = () => {
+        header.classList.toggle("scrolled", window.scrollY > 12);
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+      };
+      window.addEventListener("scroll", updateScroll, { passive: true });
+      updateScroll();
+
+      // Mobile navigation toggle
+      const burger = document.querySelector(".burger");
+      const menu = document.getElementById("menu");
+      burger.addEventListener("click", () => {
+        const open = menu.classList.toggle("open");
+        burger.classList.toggle("open", open);
+        burger.setAttribute("aria-expanded", open);
+      });
+
+      document.querySelectorAll(".nav-link").forEach(a => {
+        a.addEventListener("click", () => {
+          menu.classList.remove("open");
+          burger.classList.remove("open");
+          burger.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Active navigation pill tracking
+      const sections = ["home", "about", "membership", "contact"];
+      const navLinks = document.querySelectorAll(".nav-link");
+      const observerNav = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(link => {
+              link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+            });
+          }
+        });
+      }, { rootMargin: "-40% 0px -50% 0px" });
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) observerNav.observe(el);
+      });
+
+      // Staggered section & card reveal
+      const reveals = document.querySelectorAll(".reveal");
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+          if (e.isIntersecting) {
+            setTimeout(() => e.target.classList.add("visible"), i * 45);
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
+      reveals.forEach(el => obs.observe(el));
+
+      // Gentle 3D tilt + spotlight highlight on interactive cards
+      if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.querySelectorAll(".tilt-surface").forEach(card => {
+          card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const px = (x / rect.width) - 0.5;
+            const py = (y / rect.height) - 0.5;
+            const maxTilt = card.classList.contains("cta-card") ? 5 : 4;
+            card.style.setProperty("--mx", `${x}px`);
+            card.style.setProperty("--my", `${y}px`);
+            card.style.setProperty("--ry", `${(px * maxTilt * 2).toFixed(2)}deg`);
+            card.style.setProperty("--rx", `${(-py * maxTilt * 2).toFixed(2)}deg`);
+          });
+          card.addEventListener("mouseleave", () => {
+            card.style.setProperty("--rx", "0deg");
+            card.style.setProperty("--ry", "0deg");
+          });
+        });
+      }
+
+      // Interactive ambient floating botanical/kindness nodes in Hero canvas
+      const canvas = document.getElementById("hero-canvas");
+      if (canvas && !reducedMotion) {
+        const ctx = canvas.getContext("2d");
+        let width = 0;
+        let height = 0;
+        let particles = [];
+        const pointer = { x: -999, y: -999, active: false };
+
+        const createParticles = () => {
+          const count = Math.min(34, Math.max(14, Math.floor((width * height) / 22000)));
+          particles = Array.from({ length: count }, (_, idx) => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.28,
+            vy: (Math.random() - 0.5) * 0.28,
+            r: 1.6 + (idx % 3) * 1.1,
+            alpha: 0.16 + (idx % 4) * 0.06
+          }));
+        };
+
+        const resizeCanvas = () => {
+          const heroSec = canvas.parentElement;
+          if (!heroSec) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = heroSec.clientWidth;
+          height = heroSec.clientHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          createParticles();
+        };
+
+        window.addEventListener("resize", resizeCanvas, { passive: true });
+        canvas.parentElement.addEventListener("mousemove", (e) => {
+          const rect = canvas.getBoundingClientRect();
+          pointer.x = e.clientX - rect.left;
+          pointer.y = e.clientY - rect.top;
+          pointer.active = true;
+        }, { passive: true });
+        canvas.parentElement.addEventListener("mouseleave", () => {
+          pointer.active = false;
+        });
+
+        resizeCanvas();
+
+        const drawFrame = () => {
+          ctx.clearRect(0, 0, width, height);
+
+          // Soft cursor aura glow
+          if (pointer.active) {
+            const grad = ctx.createRadialGradient(pointer.x, pointer.y, 4, pointer.x, pointer.y, 170);
+            grad.addColorStop(0, "rgba(125, 158, 138, 0.14)");
+            grad.addColorStop(1, "rgba(125, 158, 138, 0)");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(pointer.x, pointer.y, 170, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+            if (p.y < -10) p.y = height + 10;
+            if (p.y > height + 10) p.y = -10;
+
+            if (pointer.active) {
+              const dx = pointer.x - p.x;
+              const dy = pointer.y - p.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 140 && dist > 1) {
+                const force = (140 - dist) / 140;
+                p.x -= (dx / dist) * force * 0.55;
+                p.y -= (dy / dist) * force * 0.55;
+              }
+            }
+
+            // Subtle connecting threads between nearby dots
+            for (let j = i + 1; j < particles.length; j++) {
+              const q = particles[j];
+              const d = Math.hypot(p.x - q.x, p.y - q.y);
+              if (d < 115) {
+                ctx.strokeStyle = `rgba(125, 158, 138, ${(1 - d / 115) * 0.14})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.stroke();
+              }
+            }
+
+            ctx.fillStyle = `rgba(31, 58, 46, ${p.alpha})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          requestAnimationFrame(drawFrame);
+        };
+
+        window.addEventListener("load", () => {
+          requestAnimationFrame(drawFrame);
+        }, { once: true });
+        if (document.readyState === "complete") {
+          requestAnimationFrame(drawFrame);
+        }
+      }
+
+      // Live completion progress meter + field states + validation + native FormSubmit
+      const form = document.getElementById("member-form");
+      const errEl = document.getElementById("form-error");
+      const successEl = document.getElementById("member-success");
+      const btn = document.getElementById("submit-btn");
+      const meterText = document.getElementById("form-meter-text");
+      const meterFill = document.getElementById("form-meter-fill");
+      const requiredFields = Array.from(form.querySelectorAll("[required]"));
+      let busy = false;
+
+      const isFieldValid = (input) => {
+        const val = input.value.trim();
+        if (!val) return false;
+        if (input.name === "age") {
+          const n = Number(val);
+          return Number.isInteger(n) && n >= 15 && n <= 25;
+        }
+        return true;
+      };
+
+      const updateFormMeter = () => {
+        let completedCount = 0;
+        requiredFields.forEach(input => {
+          if (isFieldValid(input)) completedCount++;
+        });
+        const total = requiredFields.length || 6;
+        const pct = Math.round((completedCount / total) * 100);
+        if (meterText) meterText.textContent = `${completedCount} / ${total}`;
+        if (meterFill) meterFill.style.width = `${pct}%`;
+      };
+
+      form.querySelectorAll("input, textarea").forEach(el => {
+        const syncField = () => {
+          el.classList.toggle("filled", !!el.value.trim());
+          if (el.getAttribute("aria-invalid") === "true" && isFieldValid(el)) {
+            el.setAttribute("aria-invalid", "false");
+          }
+          updateFormMeter();
+        };
+        el.addEventListener("input", syncField);
+        el.addEventListener("change", syncField);
+      });
+      updateFormMeter();
+
+      form.addEventListener("submit", (e) => {
+        if (busy) { e.preventDefault(); return; }
+
+        errEl.classList.remove("show");
+        errEl.textContent = "";
+
+        const bad = [];
+        requiredFields.forEach(input => {
+          const ok = isFieldValid(input);
+          input.setAttribute("aria-invalid", !ok);
+          if (!ok) bad.push(input);
+        });
+
+        if (bad.length) {
+          e.preventDefault();
+          errEl.textContent = "Please check the highlighted fields. Age must be between 15 and 25.";
+          errEl.classList.add("show");
+          bad[0].focus();
+          return;
+        }
+
+        // Honeypot – if filled, silently block
+        if (form.website && form.website.value) {
+          e.preventDefault();
+          form.hidden = true;
+          successEl.classList.add("show");
+          return;
+        }
+
+        busy = true;
+        btn.disabled = true;
+        btn.textContent = "Sending…";
+        form.hidden = true;
+        successEl.classList.add("show");
+        successEl.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
