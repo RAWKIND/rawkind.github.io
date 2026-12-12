@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://YOUR-DOMAIN-HERE/images/og.jpg">
   <meta property="og:url" content="https://YOUR-DOMAIN-HERE/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f7f5f0">
+  <meta name="theme-color" content="#080809">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,29 +20,33 @@
 
   <style>
     :root {
-      --bg: #f7f5f0;
-      --surface: #ffffff;
-      --ink: #1a1f1c;
-      --muted: #5e6660;
-      --line: #e6e2d9;
-      --forest: #1f3a2e;
-      --forest-soft: #2a4a3b;
-      --mint: #7d9e8a;
-      --sage: #eef2eb;
-      --error: #b33a3a;
-      --error-bg: #fdf0ef;
-      --radius: 18px;
-      --radius-sm: 12px;
-      --shadow: 0 4px 24px rgba(26, 31, 28, 0.04);
-      --shadow-md: 0 12px 40px rgba(26, 31, 28, 0.07);
+      --bg: #080809;
+      --bg-alt: #0c0d0f;
+      --surface: #111214;
+      --surface-elevated: #18191c;
+      --ink: #f2f3f5;
+      --muted: #989ba3;
+      --line: #26282c;
+      --line-strong: #373a40;
+      --accent: #b8bcc4;
+      --accent-soft: #d4d7de;
+      --accent-ink: #080809;
+      --sage: #a2a6af;
+      --sage-tint: rgba(184, 188, 196, 0.12);
+      --error: #e27d7d;
+      --error-bg: rgba(226, 125, 125, 0.12);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.42);
+      --shadow-md: 0 18px 48px rgba(0, 0, 0, 0.62);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
     body {
       background: var(--bg);
       color: var(--ink);
-      font: 400 1.0625rem/1.65 Inter, system-ui, sans-serif;
+      font: 400 1.0625rem/1.68 Inter, system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -52,12 +56,12 @@
     h1, h2, h3 {
       font-family: "Instrument Serif", Georgia, serif;
       font-weight: 400;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      line-height: 1.14;
+      letter-spacing: -0.015em;
     }
 
-    h1 { font-size: clamp(2.8rem, 7vw, 4.8rem); }
-    h2 { font-size: clamp(2rem, 4.5vw, 3rem); }
+    h1 { font-size: clamp(2.85rem, 7vw, 4.85rem); }
+    h2 { font-size: clamp(2.05rem, 4.5vw, 3.05rem); }
     h3 { font-size: 1.35rem; }
 
     .wrap {
@@ -67,62 +71,69 @@
 
     .skip { position: absolute; left: -9999px; }
     .skip:focus {
-      left: 1rem; top: 1rem; background: var(--surface);
-      padding: 0.5rem 1rem; z-index: 100;
-      border-radius: 8px;
+      left: 1rem; top: 1rem;
+      background: var(--surface-elevated);
+      color: var(--ink);
+      border: 1px solid var(--accent);
+      padding: 0.5rem 1rem;
+      z-index: 100;
+      border-radius: var(--radius-sm);
     }
-    :focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     /* Top scroll progress bar */
     .scroll-progress {
       position: fixed;
       top: 0;
       left: 0;
-      height: 2.5px;
+      height: 2px;
       width: 0%;
-      background: linear-gradient(90deg, var(--mint), var(--forest));
+      background: linear-gradient(90deg, var(--sage), var(--accent-soft));
       z-index: 60;
       pointer-events: none;
       transition: width 0.08s linear;
     }
 
-    /* HEADER – pill nav */
+    /* HEADER – formal glassmorphic pill nav */
     .top {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(247, 245, 240, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 8, 9, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid transparent;
       transition: border-color 0.3s, background 0.3s;
     }
     .top.scrolled {
       border-color: var(--line);
-      background: rgba(247, 245, 240, 0.92);
+      background: rgba(8, 8, 9, 0.94);
     }
 
     .bar {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 72px;
+      min-height: 74px;
     }
 
     .logo {
       font-family: Inter, system-ui, sans-serif;
       font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.06em;
+      font-size: 1.02rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--forest);
+      color: var(--ink);
+      transition: color 0.2s;
     }
+    .logo:hover { color: var(--accent-soft); }
 
     nav {
       background: var(--surface);
       border-radius: 999px;
-      padding: 0.35rem;
-      box-shadow: var(--shadow);
+      padding: 0.32rem;
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(240, 237, 230, 0.04);
       border: 1px solid var(--line);
     }
     nav ul {
@@ -131,17 +142,20 @@
       list-style: none;
     }
     nav a {
+      display: inline-block;
       font-weight: 500;
-      font-size: 0.9rem;
-      padding: 0.5rem 1.1rem;
+      font-size: 0.88rem;
+      letter-spacing: 0.01em;
+      padding: 0.48rem 1.15rem;
       border-radius: 999px;
       color: var(--muted);
       transition: background 0.2s, color 0.2s;
     }
     nav a:hover { color: var(--ink); }
     nav a.active {
-      background: var(--forest);
-      color: #fff;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
     }
 
     .burger {
@@ -154,80 +168,90 @@
     }
     .burger span {
       display: block;
-      height: 2px;
-      background: var(--forest);
+      height: 1.75px;
+      background: var(--ink);
       margin: 6px 10px;
       transition: transform 0.25s, opacity 0.25s;
     }
-    .burger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .burger.open span:nth-child(1) { transform: translateY(7.75px) rotate(45deg); }
     .burger.open span:nth-child(2) { opacity: 0; }
-    .burger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    .burger.open span:nth-child(3) { transform: translateY(-7.75px) rotate(-45deg); }
 
     /* BUTTONS */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
-      padding: 0.85rem 1.5rem;
+      gap: 0.5rem;
+      padding: 0.88rem 1.55rem;
       border-radius: 999px;
-      font: 600 0.95rem Inter, sans-serif;
+      font: 600 0.92rem Inter, sans-serif;
+      letter-spacing: 0.02em;
       cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-      border: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s, opacity 0.2s;
+      border: 1px solid transparent;
     }
-    .btn:hover { transform: translateY(-1px); }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
     .btn-solid {
-      background: var(--forest);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(31, 58, 46, 0.25);
+      background: linear-gradient(135deg, #d4d7de 0%, #a5a9b2 100%);
+      color: var(--accent-ink);
+      box-shadow: 0 6px 20px rgba(184, 188, 196, 0.16);
     }
-    .btn-solid:hover {
-      background: var(--forest-soft);
-      box-shadow: 0 6px 20px rgba(31, 58, 46, 0.3);
+    .btn-solid:hover:not(:disabled) {
+      background: linear-gradient(135deg, #e5e7ec 0%, #b8bcc4 100%);
+      box-shadow: 0 8px 26px rgba(212, 215, 222, 0.24);
     }
     .btn:disabled {
-      opacity: 0.55;
-      cursor: wait;
+      opacity: 0.72;
+      cursor: not-allowed;
       transform: none;
+    }
+    .btn.is-submitted {
+      background: var(--surface-elevated);
+      color: var(--sage);
+      border-color: var(--line-strong);
+      box-shadow: none;
+      opacity: 1;
+      cursor: default;
     }
     .btn-arrow::after { content: "→"; transition: transform 0.2s; }
     .btn:hover.btn-arrow::after { transform: translateX(3px); }
 
-    /* HERO – soft gradient wash + subtle kindness ripple canvas */
+    /* Subtle button spinner during AJAX submit */
+    .btn-spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(8, 8, 9, 0.28);
+      border-top-color: var(--accent-ink);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* HERO – atmospheric dark editorial wash */
     .hero {
       position: relative;
-      padding: clamp(5rem, 12vw, 8rem) 0 clamp(4rem, 9vw, 6rem);
+      padding: clamp(5rem, 12vw, 8.25rem) 0 clamp(4.25rem, 9vw, 6.25rem);
       overflow: hidden;
+      border-bottom: 1px solid var(--line);
     }
     .hero::before {
       content: "";
       position: absolute;
-      inset: -20% -10% auto -10%;
-      height: 80%;
+      inset: -15% -10% auto -10%;
+      height: 95%;
       background:
-        radial-gradient(60% 80% at 15% 20%, rgba(125, 158, 138, 0.10), transparent 70%),
-        radial-gradient(50% 70% at 90% 10%, rgba(31, 58, 46, 0.06), transparent 70%);
+        radial-gradient(55% 75% at 15% 18%, rgba(184, 188, 196, 0.08), transparent 70%),
+        radial-gradient(45% 65% at 88% 12%, rgba(212, 215, 222, 0.09), transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
-
-    #hero-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-    }
-
     .hero .wrap {
       position: relative;
       z-index: 1;
-      pointer-events: none;
-    }
-    .hero .cta-card,
-    .hero .btn {
-      pointer-events: auto;
     }
 
     .hero-inner {
@@ -239,19 +263,19 @@
 
     .hero h1 {
       color: var(--ink);
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.25rem;
     }
     .hero h1 em {
       font-style: italic;
-      color: var(--forest);
+      color: var(--accent-soft);
     }
 
     .lead {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--muted);
-      max-width: 28em;
-      margin-bottom: 2rem;
-      line-height: 1.65;
+      max-width: 29em;
+      margin-bottom: 0;
+      line-height: 1.7;
     }
 
     /* Gentle 3D tilt + radial sheen surface */
@@ -270,7 +294,7 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background: radial-gradient(300px circle at var(--mx) var(--my), rgba(125, 158, 138, 0.12), transparent 70%);
+      background: radial-gradient(320px circle at var(--mx) var(--my), rgba(212, 215, 222, 0.12), transparent 70%);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -286,29 +310,30 @@
       position: relative;
       background: var(--surface);
       border-radius: var(--radius);
-      padding: 2rem 1.8rem;
-      box-shadow: var(--shadow-md);
+      padding: 2.1rem 1.9rem;
+      box-shadow: var(--shadow-md), inset 0 1px 0 rgba(240, 237, 230, 0.05);
       border: 1px solid var(--line);
     }
     .cta-card h3 {
       font-family: Inter, system-ui, sans-serif;
       font-weight: 600;
-      font-size: 1.25rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.55rem;
       color: var(--ink);
     }
     .cta-card p {
       color: var(--muted);
-      font-size: 0.98rem;
-      margin-bottom: 1.5rem;
-      line-height: 1.55;
+      font-size: 0.96rem;
+      margin-bottom: 1.55rem;
+      line-height: 1.6;
     }
 
-    /* Thin animated rule under the CTA */
+    /* Thin animated emerald/sage rule under the CTA */
     .cta-rule {
       height: 1px;
       background: var(--line);
-      margin: 1.4rem 0 0;
+      margin: 1.5rem 0 0;
       position: relative;
       overflow: hidden;
     }
@@ -319,7 +344,7 @@
       top: 0;
       height: 100%;
       width: 40%;
-      background: linear-gradient(90deg, transparent, var(--mint), transparent);
+      background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
       animation: slide 4.5s ease-in-out infinite;
     }
     @keyframes slide {
@@ -329,26 +354,37 @@
 
     /* SECTIONS */
     .sec {
-      padding: clamp(4rem, 9vw, 6.5rem) 0;
+      padding: clamp(4.25rem, 9vw, 6.75rem) 0;
       scroll-margin-top: 90px;
+    }
+
+    .sec-about {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-membership {
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
     }
 
     .sec-label {
       display: inline-flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.75rem;
       font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
+      font-weight: 600;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--mint);
-      margin-bottom: 0.9rem;
+      color: var(--accent-soft);
+      margin-bottom: 0.95rem;
     }
     .sec-label::after {
       content: "";
-      width: 2.4rem;
+      width: 2.5rem;
       height: 1px;
-      background: var(--line);
+      background: var(--line-strong);
     }
 
     .split {
@@ -360,9 +396,10 @@
 
     .prose p {
       color: var(--muted);
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       margin-bottom: 1.1em;
       max-width: 36em;
+      line-height: 1.72;
     }
     .prose p:last-child { margin-bottom: 0; }
 
@@ -370,43 +407,45 @@
     .card-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.2rem;
-      margin-top: 2.2rem;
+      gap: 1.25rem;
+      margin-top: 2.3rem;
     }
     .card {
       position: relative;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 1.6rem 1.5rem;
+      padding: 1.75rem 1.6rem;
+      box-shadow: inset 0 1px 0 rgba(240, 237, 230, 0.04);
     }
     .card:hover {
-      box-shadow: var(--shadow-md);
-      border-color: rgba(125, 158, 138, 0.55);
+      box-shadow: var(--shadow-md), inset 0 1px 0 rgba(240, 237, 230, 0.07);
+      border-color: var(--line-strong);
     }
     .card .num {
       font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--mint);
-      letter-spacing: 0.12em;
-      margin-bottom: 0.7rem;
+      font-weight: 600;
+      color: var(--sage);
+      letter-spacing: 0.16em;
+      margin-bottom: 0.8rem;
       transition: transform 0.25s ease, color 0.25s ease;
     }
     .card:hover .num {
       transform: translateX(2px);
-      color: var(--forest);
+      color: var(--accent-soft);
     }
     .card h3 {
       font-family: Inter, system-ui, sans-serif;
       font-weight: 600;
-      font-size: 1.1rem;
-      margin-bottom: 0.45rem;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
       color: var(--ink);
     }
     .card p {
       color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.55;
+      font-size: 0.94rem;
+      line-height: 1.6;
       margin: 0;
     }
 
@@ -423,7 +462,7 @@
     }
     .membership-intro p {
       color: var(--muted);
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       margin-bottom: 0;
       max-width: 34em;
     }
@@ -433,8 +472,8 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: clamp(1.5rem, 3.5vw, 2.2rem);
-      box-shadow: var(--shadow-md);
+      padding: clamp(1.6rem, 3.5vw, 2.35rem);
+      box-shadow: var(--shadow-md), inset 0 1px 0 rgba(240, 237, 230, 0.04);
     }
     .form-header-row {
       display: flex;
@@ -444,102 +483,132 @@
       flex-wrap: wrap;
     }
     .form-card h2 {
-      font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+      font-size: clamp(1.75rem, 3.5vw, 2.25rem);
       margin-bottom: 0.3rem;
     }
     .form-indicator {
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 500;
+      letter-spacing: 0.02em;
       color: var(--muted);
     }
     .form-indicator-bar {
       width: 68px;
       height: 4px;
       border-radius: 999px;
-      background: var(--sage);
+      background: var(--surface-elevated);
+      border: 1px solid var(--line);
       overflow: hidden;
     }
     .form-indicator-fill {
       height: 100%;
       width: 0%;
-      background: var(--forest);
+      background: var(--accent-soft);
       border-radius: 999px;
       transition: width 0.25s ease;
     }
     .form-card .intro {
       color: var(--muted);
-      margin-bottom: 1.6rem;
-      font-size: 1rem;
+      margin-bottom: 1.7rem;
+      font-size: 0.98rem;
     }
 
-    .form { display: grid; gap: 1.1rem; }
+    .form { display: grid; gap: 1.15rem; }
+    .form[hidden] { display: none; }
     label {
       display: grid;
-      gap: 0.35rem;
+      gap: 0.4rem;
       font-weight: 500;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      letter-spacing: 0.01em;
       color: var(--ink);
     }
     .opt {
       font-weight: 400;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.83rem;
     }
     input, textarea {
-      font: 400 1rem Inter, sans-serif;
+      font: 400 0.98rem Inter, sans-serif;
       color: var(--ink);
-      padding: 0.8rem 1rem;
-      border: 1.5px solid var(--line);
-      border-radius: 10px;
-      background: var(--bg);
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
       width: 100%;
       transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
     }
-    textarea { resize: vertical; min-height: 100px; }
+    input::placeholder, textarea::placeholder {
+      color: rgba(156, 163, 157, 0.52);
+    }
+    textarea { resize: vertical; min-height: 104px; }
     input:focus, textarea:focus {
       outline: none;
-      border-color: var(--forest);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(125, 158, 138, 0.18);
+      border-color: var(--accent-soft);
+      background: #1d1f23;
+      box-shadow: 0 0 0 3px rgba(184, 188, 196, 0.18);
     }
     input.filled, textarea.filled {
-      border-color: rgba(125, 158, 138, 0.7);
-      background: #fcfdfb;
+      border-color: rgba(184, 188, 196, 0.45);
     }
     input[aria-invalid="true"],
     textarea[aria-invalid="true"] {
       border-color: var(--error);
-      background: #fffafa;
+      background: rgba(226, 125, 125, 0.06);
     }
 
     .hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
 
     .err {
       background: var(--error-bg);
+      border: 1px solid rgba(226, 125, 125, 0.3);
       color: var(--error);
       padding: 0.8rem 1rem;
-      border-radius: 10px;
-      font-size: 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
       display: none;
     }
     .err.show { display: block; }
 
     .success {
-      background: var(--sage);
+      background: var(--surface-elevated);
+      border: 1px solid var(--line-strong);
       border-radius: var(--radius-sm);
-      padding: 1.8rem 1.5rem;
+      padding: 1.85rem 1.6rem;
       display: none;
     }
-    .success.show { display: block; }
-    .success p { margin-bottom: 0.6rem; color: var(--ink); }
+    .success.show {
+      display: block;
+      animation: fadeUp 0.35s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .success-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.05rem;
+    }
+    .success p { margin-bottom: 0.6rem; color: var(--muted); }
     .success .big {
       font-family: "Instrument Serif", Georgia, serif;
-      font-size: 1.5rem;
-      color: var(--forest);
-      margin-top: 0.8rem;
+      font-size: 1.6rem;
+      color: var(--ink);
+      margin-top: 0.85rem;
       margin-bottom: 0;
     }
 
@@ -552,9 +621,11 @@
     .conditions-block h3 {
       font-family: Inter, system-ui, sans-serif;
       font-weight: 600;
-      font-size: 1.05rem;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       color: var(--ink);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
     }
     .conds {
       list-style: none;
@@ -568,24 +639,25 @@
       display: grid;
       grid-template-columns: 1.8rem 1fr;
       gap: 0.4rem;
-      padding: 0.4rem 0;
-      font-size: 0.92rem;
+      padding: 0.48rem 0;
+      font-size: 0.9rem;
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.55;
       border-bottom: 1px solid var(--line);
     }
     .conds li:before {
       content: counter(c, decimal-leading-zero);
       font-size: 0.7rem;
-      font-weight: 500;
-      color: var(--mint);
-      padding-top: 0.15rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent-soft);
+      padding-top: 0.18rem;
     }
     .trial-note {
-      margin-top: 1.2rem;
-      background: var(--bg);
+      margin-top: 1.3rem;
+      background: var(--surface);
       border-radius: var(--radius-sm);
-      padding: 0.8rem 1.1rem;
+      padding: 0.9rem 1.15rem;
       font-size: 0.9rem;
       color: var(--ink);
       border: 1px solid var(--line);
@@ -595,41 +667,44 @@
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.4rem;
-      margin-top: 2rem;
+      gap: 1.35rem;
+      margin-top: 2.1rem;
     }
     .contact-item {
       position: relative;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 1.4rem 1.3rem;
+      padding: 1.5rem 1.4rem;
+      box-shadow: inset 0 1px 0 rgba(240, 237, 230, 0.04);
     }
     .contact-item:hover {
-      box-shadow: var(--shadow-md);
-      border-color: rgba(125, 158, 138, 0.55);
+      box-shadow: var(--shadow-md), inset 0 1px 0 rgba(240, 237, 230, 0.07);
+      border-color: var(--line-strong);
     }
     .contact-item span {
       display: block;
       font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
+      font-weight: 600;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--mint);
-      margin-bottom: 0.4rem;
+      color: var(--accent-soft);
+      margin-bottom: 0.45rem;
     }
     .contact-item p,
     .contact-item a {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 500;
       color: var(--ink);
+      transition: color 0.2s;
     }
-    .contact-item a:hover { color: var(--forest); }
+    .contact-item a:hover { color: var(--accent-soft); }
 
     /* FOOTER */
     footer {
-      padding: 2rem 0 2.5rem;
+      padding: 2.2rem 0 2.7rem;
       border-top: 1px solid var(--line);
+      background: var(--bg-alt);
     }
     .fbar {
       display: flex;
@@ -640,14 +715,15 @@
       font-size: 0.82rem;
       color: var(--muted);
     }
-    .fbar .logo { color: var(--forest); }
+    .fbar .logo { color: var(--ink); font-size: 0.95rem; }
     .fbar ul {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.3rem 1.3rem;
+      gap: 0.3rem 1.4rem;
       list-style: none;
     }
-    .fbar a:hover { color: var(--ink); }
+    .fbar a { transition: color 0.2s; }
+    .fbar a:hover { color: var(--accent-soft); }
 
     /* REVEAL */
     .reveal {
@@ -665,9 +741,9 @@
       .burger { display: block; }
       nav {
         position: absolute;
-        top: 72px;
-        left: 1.2rem;
-        right: 1.2rem;
+        top: 74px;
+        left: 0;
+        right: 0;
         border-radius: var(--radius);
         padding: 0.6rem;
         display: none;
@@ -678,7 +754,7 @@
       nav a {
         display: block;
         padding: 0.75rem 1rem;
-        border-radius: 10px;
+        border-radius: var(--radius-sm);
       }
       .hero-inner,
       .split,
@@ -699,7 +775,6 @@
         scroll-behavior: auto !important;
       }
       .reveal { opacity: 1; transform: none; }
-      #hero-canvas { display: none; }
     }
   </style>
 </head>
@@ -710,7 +785,7 @@
   <header class="top" id="header">
     <div class="wrap bar">
       <a class="logo" href="#home">RAWKIND</a>
-      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+      <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
       <nav id="menu" aria-label="Main">
@@ -727,7 +802,6 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero" id="home">
-      <canvas id="hero-canvas" aria-hidden="true"></canvas>
       <div class="wrap hero-inner">
         <div>
           <h1>A little from us.<br><em>A lot for someone.</em></h1>
@@ -756,7 +830,7 @@
     </section>
 
     <!-- ABOUT -->
-    <section class="sec" id="about" style="background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+    <section class="sec sec-about" id="about">
       <div class="wrap">
         <div class="reveal">
           <p class="sec-label">About</p>
@@ -783,7 +857,7 @@
     </section>
 
     <!-- MEMBERSHIP -->
-    <section class="sec" id="membership" style="background: var(--sage);">
+    <section class="sec sec-membership" id="membership">
       <div class="wrap membership-layout">
         <div class="membership-intro reveal">
           <p class="sec-label">Membership</p>
@@ -795,26 +869,19 @@
           <div class="form-card">
             <div class="form-header-row">
               <h2>Application</h2>
-              <div class="form-indicator" aria-live="polite">
+              <div class="form-indicator" aria-live="polite" id="form-indicator">
                 <span id="form-indicator-text">0/6 required</span>
                 <div class="form-indicator-bar" aria-hidden="true">
                   <div class="form-indicator-fill" id="form-indicator-fill"></div>
                 </div>
               </div>
             </div>
-            <p class="intro">We’ll get back to you within 7 days.</p>
+            <p class="intro" id="form-intro">We’ll get back to you within 7 days.</p>
 
             <!--
-              FormSubmit integration:
-              - The form posts directly to https://formsubmit.co/ayeshaanjum821@gmail.com
-              - No access key needed.
-              - First submission triggers a confirmation email to that inbox;
-                click the activation link once, then all future submissions arrive there.
-              - _next  = where to redirect after submission (back to this page).
-              - _captcha = disable FormSubmit's own captcha (we use a honeypot).
-              - _subject = subject line of the email you receive.
-              - _template = "table" gives a clean formatted email.
-              - _honey = name of the honeypot field (spam protection).
+              FormSubmit AJAX integration:
+              Submits asynchronously to https://formsubmit.co/ajax/ayeshaanjum821@gmail.com
+              so applicants stay on this page with an instant "Submitting..." -> "Submitted" lock.
             -->
             <form
               id="member-form"
@@ -823,11 +890,9 @@
               method="POST"
               novalidate
             >
-              <input type="hidden" name="_next" value="https://YOUR-DOMAIN-HERE/#membership">
               <input type="hidden" name="_captcha" value="false">
               <input type="hidden" name="_subject" value="RAWKIND Membership Application">
               <input type="hidden" name="_template" value="table">
-              <input type="hidden" name="_honey" value="website">
 
               <div class="hp" aria-hidden="true">
                 <label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label>
@@ -870,12 +935,18 @@
 
               <p class="err" role="alert" id="form-error"></p>
 
-              <button class="btn btn-solid" type="submit" id="submit-btn" style="width:100%; border-radius: 12px; padding: 1rem;">
+              <button class="btn btn-solid" type="submit" id="submit-btn" style="width:100%; border-radius: var(--radius-sm); padding: 1rem;">
                 Submit Application
               </button>
             </form>
 
             <div class="success" id="member-success" tabindex="-1">
+              <span class="success-badge">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Submitted
+              </span>
               <p>Thank you for your interest.</p>
               <p>Your application has been submitted. We’ll review it and reply within 7 days.</p>
               <p class="big">We’ll be in touch soon.</p>
@@ -895,7 +966,7 @@
               <li>Members cannot personally profit from collected funds.</li>
               <li>Membership may be revoked for serious misconduct.</li>
             </ol>
-            <p class="trial-note">New members begin with a 30-day trial period.</p>
+            <p class="trial-note">Every member’s first 30 days are an introductory period to see how we work together.</p>
           </div>
         </div>
       </div>
@@ -907,7 +978,7 @@
         <div class="reveal">
           <p class="sec-label">Contact</p>
           <h2>Get in touch</h2>
-          <p style="margin-top: 0.6rem; color: var(--muted); max-width: 28em;">Based in Uttara, Dhaka. Reach out anytime — we read every message.</p>
+          <p style="margin-top: 0.65rem; color: var(--muted); max-width: 28em;">Based in Uttara, Dhaka. Reach out anytime — we read every message.</p>
         </div>
         <div class="contact-grid">
           <div class="contact-item tilt-surface reveal">
@@ -976,7 +1047,7 @@
       burger.addEventListener("click", () => {
         const open = menu.classList.toggle("open");
         burger.classList.toggle("open", open);
-        burger.setAttribute("aria-expanded", open);
+        burger.setAttribute("aria-expanded", String(open));
       });
 
       document.querySelectorAll(".nav-link").forEach(a => {
@@ -1017,7 +1088,7 @@
       }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
       reveals.forEach(el => obs.observe(el));
 
-      // Gentle 3D tilt & radial sheen on cards
+      // Gentle 3D tilt & radial sheen on cards (fine pointer devices only)
       if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
         document.querySelectorAll(".tilt-surface").forEach(el => {
           el.addEventListener("pointermove", (e) => {
@@ -1041,120 +1112,13 @@
         });
       }
 
-      // Subtle interactive kindness ripple waves in hero canvas
-      const canvas = document.getElementById("hero-canvas");
-      const heroSec = document.getElementById("home");
-      if (canvas && heroSec && !reducedMotion) {
-        const ctx = canvas.getContext("2d");
-        let width = 0;
-        let height = 0;
-        let dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const ripples = [];
-        let lastMoveTime = 0;
-        let rafId = null;
-        let heroVisible = true;
-
-        const resizeCanvas = () => {
-          const rect = heroSec.getBoundingClientRect();
-          width = Math.max(1, rect.width);
-          height = Math.max(1, rect.height);
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          canvas.width = Math.round(width * dpr);
-          canvas.height = Math.round(height * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        };
-
-        const spawnRipple = (x, y, maxRadius = 115, alpha = 0.22) => {
-          if (ripples.length > 18) ripples.shift();
-          ripples.push({ x, y, r: 6, maxRadius, alpha });
-        };
-
-        resizeCanvas();
-        window.addEventListener("resize", resizeCanvas, { passive: true });
-
-        heroSec.addEventListener("pointermove", (e) => {
-          const now = performance.now();
-          if (now - lastMoveTime < 95) return;
-          lastMoveTime = now;
-          const rect = heroSec.getBoundingClientRect();
-          spawnRipple(e.clientX - rect.left, e.clientY - rect.top, 82, 0.14);
-        }, { passive: true });
-
-        heroSec.addEventListener("pointerdown", (e) => {
-          const rect = heroSec.getBoundingClientRect();
-          spawnRipple(e.clientX - rect.left, e.clientY - rect.top, 145, 0.24);
-        });
-
-        const drawFrame = () => {
-          ctx.clearRect(0, 0, width, height);
-
-          for (let i = ripples.length - 1; i >= 0; i--) {
-            const rp = ripples[i];
-            rp.r += 1.15;
-            const progress = rp.r / rp.maxRadius;
-            const currentAlpha = rp.alpha * Math.pow(1 - progress, 1.5);
-
-            if (currentAlpha <= 0.004 || rp.r >= rp.maxRadius) {
-              ripples.splice(i, 1);
-              continue;
-            }
-
-            ctx.beginPath();
-            ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-            ctx.strokeStyle = `rgba(125, 158, 138, ${currentAlpha.toFixed(3)})`;
-            ctx.lineWidth = 1.2;
-            ctx.stroke();
-          }
-
-          if (heroVisible && ripples.length > 0) {
-            rafId = requestAnimationFrame(drawFrame);
-          } else {
-            rafId = null;
-          }
-        };
-
-        const ensureLoop = () => {
-          if (!rafId && heroVisible && ripples.length > 0) {
-            rafId = requestAnimationFrame(drawFrame);
-          }
-        };
-
-        const origSpawn = spawnRipple;
-        const wrappedSpawn = (x, y, maxRadius, alpha) => {
-          origSpawn(x, y, maxRadius, alpha);
-          ensureLoop();
-        };
-
-        heroSec.removeEventListener("pointermove", () => {});
-        // Rebind pointer handlers using wrappedSpawn
-        heroSec.onpointermove = (e) => {
-          const now = performance.now();
-          if (now - lastMoveTime < 95) return;
-          lastMoveTime = now;
-          const rect = heroSec.getBoundingClientRect();
-          wrappedSpawn(e.clientX - rect.left, e.clientY - rect.top, 82, 0.14);
-        };
-        heroSec.onpointerdown = (e) => {
-          const rect = heroSec.getBoundingClientRect();
-          wrappedSpawn(e.clientX - rect.left, e.clientY - rect.top, 145, 0.24);
-        };
-
-        const heroObs = new IntersectionObserver((entries) => {
-          heroVisible = entries[0].isIntersecting;
-          if (heroVisible) ensureLoop();
-        });
-        heroObs.observe(heroSec);
-      }
-
-      // Live form completion indicator + client-side validation + FormSubmit submission
+      // Live required-field progress indicator & inline validation reset
       const form = document.getElementById("member-form");
-      const errEl = document.getElementById("form-error");
-      const successEl = document.getElementById("member-success");
-      const btn = document.getElementById("submit-btn");
+      const requiredFields = Array.from(form.querySelectorAll("[required]"));
       const indicatorText = document.getElementById("form-indicator-text");
       const indicatorFill = document.getElementById("form-indicator-fill");
-      const requiredFields = Array.from(form.querySelectorAll("[required]"));
-      const allInputs = Array.from(form.querySelectorAll("input, textarea"));
+      const indicatorWrap = document.getElementById("form-indicator");
+      const formIntro = document.getElementById("form-intro");
 
       const isFieldValid = (input) => {
         const val = input.value.trim();
@@ -1166,32 +1130,54 @@
         return true;
       };
 
-      const updateFormIndicator = () => {
-        let completed = 0;
+      const updateFormProgress = () => {
+        let validCount = 0;
         requiredFields.forEach(input => {
-          if (isFieldValid(input)) completed += 1;
+          const valid = isFieldValid(input);
+          input.classList.toggle("filled", valid);
+          if (valid) {
+            validCount++;
+            if (input.getAttribute("aria-invalid") === "true") {
+              input.setAttribute("aria-invalid", "false");
+            }
+          }
         });
-        if (indicatorText) indicatorText.textContent = `${completed}/${requiredFields.length} required`;
-        if (indicatorFill) indicatorFill.style.width = `${(completed / requiredFields.length) * 100}%`;
+        const total = requiredFields.length;
+        indicatorText.textContent = `${validCount}/${total} required`;
+        indicatorFill.style.width = `${Math.round((validCount / total) * 100)}%`;
       };
 
-      allInputs.forEach(input => {
-        const syncInputState = () => {
-          input.classList.toggle("filled", input.value.trim().length > 0);
-          if (input.getAttribute("aria-invalid") === "true" && isFieldValid(input)) {
-            input.setAttribute("aria-invalid", "false");
-          }
-          updateFormIndicator();
-        };
-        input.addEventListener("input", syncInputState);
-        input.addEventListener("change", syncInputState);
+      form.querySelectorAll("input, textarea").forEach(field => {
+        field.addEventListener("input", updateFormProgress);
       });
-      updateFormIndicator();
+      updateFormProgress();
 
+      // AJAX FormSubmit handler: "Submitting..." -> fast send -> locked "Submitted" state
+      const errEl = document.getElementById("form-error");
+      const successEl = document.getElementById("member-success");
+      const btn = document.getElementById("submit-btn");
       let busy = false;
+      let submitted = false;
 
-      form.addEventListener("submit", (e) => {
-        if (busy) { e.preventDefault(); return; }
+      const lockSubmittedState = () => {
+        submitted = true;
+        busy = false;
+        btn.disabled = true;
+        btn.classList.add("is-submitted");
+        btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Submitted`;
+
+        setTimeout(() => {
+          form.hidden = true;
+          if (indicatorWrap) indicatorWrap.style.display = "none";
+          if (formIntro) formIntro.style.display = "none";
+          successEl.classList.add("show");
+          successEl.focus();
+        }, 450);
+      };
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (busy || submitted) return;
 
         errEl.classList.remove("show");
         errEl.textContent = "";
@@ -1199,33 +1185,62 @@
         const bad = [];
         requiredFields.forEach(input => {
           const ok = isFieldValid(input);
-          input.setAttribute("aria-invalid", !ok);
+          input.setAttribute("aria-invalid", String(!ok));
           if (!ok) bad.push(input);
         });
 
         if (bad.length) {
-          e.preventDefault();
           errEl.textContent = "Please check the highlighted fields. Age must be between 15 and 25.";
           errEl.classList.add("show");
           bad[0].focus();
           return;
         }
 
-        // Honeypot – if filled, silently block
+        // Silent honeypot protection
         if (form.website && form.website.value) {
-          e.preventDefault();
-          form.hidden = true;
-          successEl.classList.add("show");
+          lockSubmittedState();
           return;
         }
 
-        // Let the browser submit to FormSubmit normally.
         busy = true;
         btn.disabled = true;
-        btn.textContent = "Sending…";
-        form.hidden = true;
-        successEl.classList.add("show");
-        successEl.focus();
+        btn.innerHTML = `<span class="btn-spinner" aria-hidden="true"></span> Submitting...`;
+
+        const payload = {
+          _subject: "RAWKIND Membership Application",
+          _template: "table",
+          _captcha: "false",
+          "Full Name": form.fullName.value.trim(),
+          "Age": form.age.value.trim(),
+          "Current Occupation / School": form.occupation.value.trim(),
+          "Contact": form.contact.value.trim(),
+          "Instagram": form.instagram.value.trim(),
+          "Why would you like to join?": form.reason.value.trim(),
+          "Additional Notes": form.extra.value.trim() || "None"
+        };
+
+        try {
+          const res = await fetch("https://formsubmit.co/ajax/ayeshaanjum821@gmail.com", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) {
+            throw new Error("Submission failed");
+          }
+
+          lockSubmittedState();
+        } catch (err) {
+          busy = false;
+          btn.disabled = false;
+          btn.textContent = "Submit Application";
+          errEl.textContent = "Could not send your application right now. Please check your connection and try again.";
+          errEl.classList.add("show");
+        }
       });
     })();
   </script>
